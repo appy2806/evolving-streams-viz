@@ -1,8 +1,10 @@
 # internal / working files, not for the public repo
 CLAUDE.md
-# prepare_data.py and make_gif.py ARE committed (reproducible pipeline for other users).
-# They are inert for the site render: index.html never loads them.
-# The gif_export/ scripts are committed, but its node deps and generated GIFs are not:
+# prepare_data.py IS committed: it documents how data/*.bin were produced, and it is
+# inert for the site render (index.html never loads it).
+# The offline GIF capture pipeline (make_gif.py, gif_export/) lives on the gif-export
+# branch, not here, so main stays just the shippable site. Its outputs and node deps are
+# ignored on every branch:
 gif_export/node_modules/
 renders/
 *.gif

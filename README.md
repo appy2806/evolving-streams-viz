@@ -91,7 +91,8 @@ One thing to watch: `text=0` hides the credits footer, and with `fschrome=0` it 
 hidden in fullscreen too, so such an embed carries no on-canvas attribution. Add
 `&text=1`, or rely on the host page's caption, where credit needs to be visible.
 
-`?export=1` is separate and unrelated to embedding — see `make_gif.py`.
+`?export=1` is separate and unrelated to embedding: it is a headless capture hook for
+the offline GIF pipeline, which lives on the `gif-export` branch.
 
 ## Credits
 

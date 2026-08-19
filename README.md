@@ -42,14 +42,56 @@ stream with no extra metadata.
 
 ## Embedding
 
-Add `?embed=1` to the URL for a clean embed: the control panel is hidden and auto-rotate
-runs on its own. The view is side-by-side either way.
+Every default is overridable with a URL query parameter, so each host page can pin the
+view it wants without a code change.
 
     <iframe src="https://YOUR-HOST/evolving-streams-viz/?embed=1"
             width="100%" height="640"
             style="border:0; background:#000;"
             allowfullscreen loading="lazy"
             title="Stellar streams in evolving models"></iframe>
+
+### Presets
+
+A preset is one short, stable URL to hand to a third party who pastes an iframe once and
+cannot be asked to edit it later. Individual parameters still override it.
+
+| Preset | View |
+| --- | --- |
+| `?embed=1` | Side-by-side with the control panel hidden, auto-rotating. Fullscreen restores the gear. |
+| `?preset=press` | Single evolving pane, no overlay text, no eye button. Gear and fullscreen stay visible, and fullscreen keeps the same minimal look, so the gear is how a reader explores. Switching to a side-by-side view there brings back the pane labels. |
+
+### Parameters
+
+| Parameter | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `model` | `evolving`, `static`, `both` | `both` | Which model fills the frame. `both` is side-by-side; the others are a single pane. |
+| `streams` | `1`-`200` | `100` | Number of streams drawn. |
+| `size` | `0.05`-`0.5` | `0.25` | Point size. |
+| `disk` | `0`-`2` | `1` | Milky Way disk brightness. |
+| `rotate` | `1`, `0` | `1` | Auto-rotate on load. |
+| `speed` | `0.05`-`2` | `0.25` | Auto-rotate speed. |
+| `text` | `1`, `0` | `1` | Title, source line, interaction hint, and credits. |
+| `labels` | `on`, `off`, `side` | follows `text` | The per-pane model names. `side` shows them only in a side-by-side view, where they are the only way to tell the two models apart. |
+| `gear` | `1`, `0` | `1` (`0` with `embed=1`) | The controls gear. |
+| `eye` | `1`, `0` | `1` (`0` when `text=0`) | The hide-text button. It has nothing to toggle without overlay text, so it follows `text` unless set explicitly. |
+| `fs` | `1`, `0` | `1` | The fullscreen button. |
+| `fsmodel` | `evolving`, `static`, `both`, `keep` | `keep` | View to switch to when entering fullscreen. Exiting restores the previous view. |
+| `fschrome` | `1`, `0` | `1` | Whether fullscreen restores the chrome this embed hid. `0` keeps the embed's own look at full size. |
+
+Booleans also accept `true`/`false`, `yes`/`no`, `on`/`off`. An unparseable or
+out-of-range value falls back to the default, so a typo in someone else's iframe
+degrades to the standard view rather than a blank page.
+
+The gear panel is always wired, even where it is hidden, so any embed can be promoted to
+the full experience without a reload. Sliders open on the values their embed was given,
+and each reset button returns to them.
+
+One thing to watch: `text=0` hides the credits footer, and with `fschrome=0` it stays
+hidden in fullscreen too, so such an embed carries no on-canvas attribution. Add
+`&text=1`, or rely on the host page's caption, where credit needs to be visible.
+
+`?export=1` is separate and unrelated to embedding — see `make_gif.py`.
 
 ## Credits
 
